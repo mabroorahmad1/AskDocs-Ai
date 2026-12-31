@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 250" width="1160" height="250" role="img" aria-label="AskDocs-AI RAG Pipeline Architecture">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0d12"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="nodeBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#141a26"/>
+    </linearGradient>
+    <style>
+      .arch-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .arch-sub { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; fill: #94a3b8; }
+      .arch-badge { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; fill: #a5b4fc; }
+    </style>
+  </defs>
+
+  <rect width="1160" height="250" rx="16" fill="url(#archBg)" stroke="#334155" stroke-width="1.2"/>
+  <text x="32" y="34" class="arch-badge">END-TO-END RAG PIPELINE</text>
+
+  <!-- Connector tracks -->
+  <g stroke="#334155" stroke-width="2" stroke-dasharray="5 5" fill="none">
+    <line x1="202" y1="128" x2="246" y2="128"/>
+    <line x1="422" y1="128" x2="466" y2="128"/>
+    <line x1="642" y1="128" x2="686" y2="128"/>
+    <line x1="862" y1="128" x2="906" y2="128"/>
+  </g>
+
+  <!-- Animated data packets -->
+  <circle r="4" fill="#38bdf8">
+    <animate attributeName="cx" values="202;246" dur="1.4s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="128;128" dur="1.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4" fill="#818cf8">
+    <animate attributeName="cx" values="422;466" dur="1.4s" begin="0.35s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="128;128" dur="1.4s" begin="0.35s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4" fill="#34d399">
+    <animate attributeName="cx" values="642;686" dur="1.4s" begin="0.7s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="128;128" dur="1.4s" begin="0.7s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4" fill="#f472b6">
+    <animate attributeName="cx" values="862;906" dur="1.4s" begin="1.05s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="128;128" dur="1.4s" begin="1.05s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Node 1: Ingest -->
+  <g transform="translate(26, 70)">
+    <rect width="176" height="116" rx="12" fill="url(#nodeBg)" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="16" y="30" class="arch-title">1. Multi-Source Ingest</text>
+    <text x="16" y="54" class="arch-sub">PDF (PyMuPDF/pypdf)</text>
+    <text x="16" y="72" class="arch-sub">DOCX / TXT / Markdown</text>
+    <text x="16" y="90" class="arch-sub">Web URL + Jina Fallback</text>
+  </g>
+
+  <!-- Node 2: Chunk -->
+  <g transform="translate(246, 70)">
+    <rect width="176" height="116" rx="12" fill="url(#nodeBg)" stroke="#818cf8" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="16" y="30" class="arch-title">2. Structure Chunker</text>
+    <text x="16" y="54" class="arch-sub">Heading breadcrumbs</text>
+    <text x="16" y="72" class="arch-sub">Table header repeat</text>
+    <text x="16" y="90" class="arch-sub">SHA-256 deduplication</text>
+  </g>
+
+  <!-- Node 3: Embed & Store -->
+  <g transform="translate(466, 70)">
+    <rect width="176" height="116" rx="12" fill="url(#nodeBg)" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="16" y="30" class="arch-title">3. Vector Indexing</text>
+    <text x="16" y="54" class="arch-sub">FastEmbed CPU (384-d)</text>
+    <text x="16" y="72" class="arch-sub">BAAI/bge-small-en-v1.5</text>
+    <text x="16" y="90" class="arch-sub">MongoDB Atlas Vector</text>
+  </g>
+
+  <!-- Node 4: Retrieve & Ground -->
+  <g transform="translate(686, 70)">
+    <rect width="176" height="116" rx="12" fill="url(#nodeBg)" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="16" y="30" class="arch-title">4. Grounded Retrieval</text>
+    <text x="16" y="54" class="arch-sub">Query rewriting</text>
+    <text x="16" y="72" class="arch-sub">Groq LLM inference</text>
+    <text x="16" y="90" class="arch-sub">Sanitizer + canary check</text>
+  </g>
+
+  <!-- Node 5: Deliver -->
+  <g transform="translate(906, 70)">
+    <rect width="228" height="116" rx="12" fill="url(#nodeBg)" stroke="#f472b6" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="16" y="30" class="arch-title">5. Cited Delivery</text>
+    <text x="16" y="54" class="arch-sub">Verified [1][2] citations</text>
+    <text x="16" y="72" class="arch-sub">React 18 workspace UI</text>
+    <text x="16" y="90" class="arch-sub">Embeddable /widget.js</text>
+  </g>
+
+  <!-- Bottom note -->
+  <text x="580" y="220" text-anchor="middle" class="arch-sub">Ephemeral session isolation  •  SSRF-protected scraper  •  Argon2id + HS256 JWT  •  RTL / Nastaliq support</text>
+</svg>

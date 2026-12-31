@@ -1,0 +1,67 @@
+# ============================================================================
+# AskDocs — Render Infrastructure as Code (Blueprint)
+# https://render.com/docs/blueprint-spec
+# ============================================================================
+
+services:
+  - type: web
+    name: askdocs
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: bash build.sh
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: CORS_ORIGINS
+        value: "https://askdocs-api-fi1i.onrender.com,http://localhost:3000,http://127.0.0.1:3000"
+      - key: MONGO_URI
+        sync: false # Set in Render Dashboard: mongodb+srv://<user>:<pwd>@<cluster>.mongodb.net/?appName=AskDocs
+      - key: MONGO_DB
+        value: ask_docs
+      - key: JWT_SECRET
+        generateValue: true # Render automatically generates a secure 32-character random key
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false # Set in Render Dashboard: your Groq API key
+      - key: LLM_MODEL
+        value: qwen/qwen3.8-27b
+      - key: EMBEDDING_PROVIDER
+        value: fastembed
+      - key: EMBEDDING_MODEL
+        value: BAAI/bge-small-en-v1.5
+      - key: EMBEDDING_DIMENSION
+        value: "384"
+      - key: VECTOR_INDEX_NAME
+        value: vector_index
+      - key: TOP_K
+        value: "8"
+      - key: CANDIDATE_MULTIPLIER
+        value: "10"
+      - key: MIN_SCORE
+        value: "0.60"
+      - key: QUESTIONS_PER_MINUTE
+        value: "10"
+      - key: DAILY_QUESTION_LIMIT
+        value: "30"
+      - key: MONTHLY_QUESTION_LIMIT
+        value: "930"
+      - key: DAILY_FILE_UPLOAD_LIMIT
+        value: "5"
+      - key: MAX_FILE_SIZE_BYTES
+        value: "20971520"
+      - key: SESSION_HOURS
+        value: "24"
+      - key: SESSION_INACTIVITY_HOURS
+        value: "24"
+      - key: SESSION_CLEANUP_INTERVAL_MINUTES
+        value: "15"
+

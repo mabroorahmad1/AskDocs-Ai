@@ -1,0 +1,116 @@
+:root {
+  color-scheme: light;
+
+  /* Cool graphite neutrals, faintly tinted toward hue 260 */
+  --neutral-0:   oklch(1 0 0);
+  --neutral-25:  oklch(0.99 0.002 260);
+  --neutral-50:  oklch(0.982 0.003 260);
+  --neutral-100: oklch(0.966 0.004 260);
+  --neutral-150: oklch(0.944 0.005 260);
+  --neutral-200: oklch(0.92 0.006 260);
+  --neutral-300: oklch(0.87 0.007 260);
+  --neutral-400: oklch(0.72 0.008 260);
+  --neutral-500: oklch(0.53 0.01 260);
+  --neutral-600: oklch(0.45 0.011 260);
+  --neutral-700: oklch(0.37 0.011 260);
+  --neutral-800: oklch(0.28 0.01 260);
+  --neutral-900: oklch(0.21 0.008 260);
+  --neutral-950: oklch(0.17 0.007 260);
+
+  /* Graphite accent */
+  --accent:        var(--neutral-900);
+  --accent-hover:  var(--neutral-700);
+  --accent-soft:   var(--neutral-100);
+  --on-accent:     var(--neutral-0);
+
+  /* Semantic */
+  --success:       oklch(0.5 0.12 152);
+  --success-soft:  oklch(0.96 0.03 152);
+  --warning:       oklch(0.55 0.12 70);
+  --warning-soft:  oklch(0.965 0.04 85);
+  --danger:        oklch(0.53 0.19 27);
+  --danger-hover:  oklch(0.47 0.18 27);
+  --danger-soft:   oklch(0.965 0.02 27);
+  --info:          oklch(0.5 0.11 250);
+  --info-soft:     oklch(0.965 0.02 250);
+  --highlight:     oklch(0.95 0.07 95);
+
+  /* Surfaces and text */
+  --surface:          var(--neutral-0);
+  --surface-subtle:   var(--neutral-50);
+  --surface-muted:    var(--neutral-100);
+  --foreground:       var(--neutral-950);
+  --foreground-soft:  var(--neutral-700);
+  --foreground-muted: var(--neutral-500);
+  --border:           var(--neutral-200);
+  --border-subtle:    var(--neutral-150);
+  --border-strong:    var(--neutral-300);
+  --selection:        oklch(0.9 0.02 260);
+
+  /* Typography */
+  --font-display: "Google Sans Flex", "Google Sans", "Inter", "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Noto Naskh Arabic", system-ui, sans-serif;
+  --font-text:    "Inter", "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Noto Naskh Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-rtl:     "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Inter", system-ui, sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs:   0.75rem;    /* 12 */
+  --text-sm:   0.8125rem;  /* 13 */
+  --text-base: 0.875rem;   /* 14 */
+  --text-md:   0.9375rem;  /* 15 */
+  --text-lg:   1.0625rem;  /* 17 */
+  --text-xl:   1.25rem;    /* 20 */
+  --text-2xl:  1.625rem;   /* 26 */
+
+  /* Spacing (4 px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+
+  /* Radius */
+  --radius-sm:       6px;
+  --radius-md:       8px;
+  --radius-lg:       12px;
+  --radius-xl:       16px;
+  --radius-composer: 24px;
+  --radius-full:     9999px;
+
+  /* Multi-layered elevation & card shadows */
+  --shadow-xs:         0 1px 2px oklch(0.2 0.01 260 / 0.04);
+  --shadow-sm:         0 1px 3px oklch(0.2 0.01 260 / 0.06);
+  --shadow-raised:     0 1px 2px oklch(0.2 0.01 260 / 0.05);
+  --shadow-card:       0 1px 3px oklch(0.2 0.01 260 / 0.04), 0 6px 16px -6px oklch(0.2 0.01 260 / 0.08);
+  --shadow-card-hover: 0 2px 6px oklch(0.2 0.01 260 / 0.06), 0 12px 24px -8px oklch(0.2 0.01 260 / 0.14);
+  --shadow-floating:   0 2px 6px oklch(0.2 0.01 260 / 0.05), 0 12px 28px -10px oklch(0.2 0.01 260 / 0.15);
+  --shadow-auth-card:  0 1px 2px oklch(0.2 0.01 260 / 0.05), 0 10px 28px -6px oklch(0.2 0.01 260 / 0.1), 0 32px 64px -16px oklch(0.2 0.01 260 / 0.18);
+  --shadow-overlay:    0 24px 56px -16px oklch(0.2 0.01 260 / 0.24);
+  --backdrop:          oklch(0.2 0.01 260 / 0.26);
+
+  /* Layout */
+  --sidebar-width: 256px;
+  --sidebar-collapsed-width: 64px;
+  --library-width: 340px;
+  --reading-width: 720px;
+  --header-height: 60px;
+
+  /* Z-index scale */
+  --z-sticky: 10;
+  --z-dropdown: 20;
+  --z-overlay: 30;
+  --z-modal: 40;
+
+  /* Motion (Emil Kowalski custom easing curves) */
+  --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-fast: 140ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+}

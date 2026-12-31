@@ -1,0 +1,30 @@
+# Version control & IDE
+.git
+.gitignore
+.vscode
+.idea
+*.log
+
+# Python cache & virtual environments
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.venv
+venv
+ENV
+env
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
+
+# Local environment files & secrets
+.env
+.env.local
+*.env.local
+
+# Uploads
+uploads/
+

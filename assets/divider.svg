@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 28" width="1200" height="28" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="baseLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#334155" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#475569" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.75"/>
+      <stop offset="80%" stop-color="#475569" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#334155" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="pulseBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="pulseBeamRev" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a5b4fc" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#a5b4fc" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Hairline base separator -->
+  <rect x="40" y="13" width="1120" height="2" rx="1" fill="url(#baseLine)"/>
+
+  <!-- Animated traveling light beam left -> right -->
+  <rect x="-260" y="12.5" width="260" height="3" rx="1.5" fill="url(#pulseBeam)">
+    <animate attributeName="x" values="-260;1220" dur="4.2s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Subtle counter-traveling beam right -> left -->
+  <rect x="1220" y="13" width="180" height="2" rx="1" fill="url(#pulseBeamRev)">
+    <animate attributeName="x" values="1220;-200" dur="5.6s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Center diamond accent -->
+  <g transform="translate(600, 14)">
+    <circle r="9" fill="#6366f1" fill-opacity="0.18">
+      <animate attributeName="r" values="6;11;6" dur="2.8s" repeatCount="indefinite"/>
+      <animate attributeName="fill-opacity" values="0.32;0.08;0.32" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="-4.5" y="-4.5" width="9" height="9" rx="2" fill="#818cf8" stroke="#38bdf8" stroke-width="0.9" transform="rotate(45)"/>
+  </g>
+</svg>
